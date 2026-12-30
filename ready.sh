@@ -20,6 +20,9 @@ done
 run_check gh flarebyte repo audit
 run_check gh arrow sync check
 run_check gh dependency-pulse list go --check
+if [[ -f .gh-directory-canopy.cue ]]; then
+    run_check gh directory-canopy run --all
+fi
 
 printf '\n==> Checking branch\n'
 branch=$(git symbolic-ref --quiet --short HEAD) || branch=
