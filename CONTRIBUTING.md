@@ -77,7 +77,9 @@ tmp/test-unit.coverage.html
 
 Run `gh flarebyte e2e` or `make test-e2e` from the repository root. The Python suite builds Seer from the current checkout in a temporary directory and checks CLI behavior against the committed golden files. It also runs shared repository checks.
 
-The shared checks and Python metadata pipeline come from Baldrick Reserve. Run `gh arrow sync --dry-run` to preview changes, `gh arrow sync` to apply them, and `gh arrow sync check` to verify alignment.
+The shared checks, Python metadata pipeline, and `ready.sh` come from Baldrick Reserve. Run `gh arrow sync --dry-run` to preview changes, `gh arrow sync` to apply them, and `gh arrow sync check` to verify alignment.
+
+Run `./ready.sh` on a feature branch before opening a PR. It runs the Flarebyte checks, including formatting, which can update files in the checkout.
 
 ## Build metadata
 

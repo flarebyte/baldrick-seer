@@ -1,5 +1,8 @@
 version: 1
 files: [{
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/ready.sh"
+	destination: "ready.sh"
+}, {
 	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/__init__.py"
 	destination: "e2e/repo_organisation/__init__.py"
 }, {

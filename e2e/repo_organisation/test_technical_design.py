@@ -9,7 +9,9 @@ from . import ROOT
 
 class TechnicalDesignTest(unittest.TestCase):
     def test_technical_design_is_discoverable(self):
-        link = r"\]\((?:\./)?(TECHNICAL_DESIGN\.md|doc/design/[^\s)#]+\.md)(?:#[^\s)]+)?\)"
+        link = (
+            r"\]\((?:\./)?(TECHNICAL_DESIGN\.md|doc/design/[^\s)#]+\.md)(?:#[^\s)]+)?\)"
+        )
         for filename in ("CONTRIBUTING.md", "README.md"):
             guide = ROOT / filename
             if not guide.is_file():
@@ -20,4 +22,6 @@ class TechnicalDesignTest(unittest.TestCase):
                     r"(?m)^# +\S", design.read_text(encoding="utf-8")
                 ):
                     return
-        self.fail("Link to a technical design document from CONTRIBUTING.md or README.md.")
+        self.fail(
+            "Link to a technical design document from CONTRIBUTING.md or README.md."
+        )
