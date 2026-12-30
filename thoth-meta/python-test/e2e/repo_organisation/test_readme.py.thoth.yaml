@@ -1,0 +1,13 @@
+locator: e2e/repo_organisation/test_readme.py
+meta:
+  class_list:
+    - ReadmeTest
+  function_list: []
+  import_files_list:
+    - .
+    - unittest
+  language: python
+  method_list:
+    - ReadmeTest.test_readme_describes_cli_installation_and_usage
+  testcase_titles_list:
+    - ReadmeTest.test_readme_describes_cli_installation_and_usage

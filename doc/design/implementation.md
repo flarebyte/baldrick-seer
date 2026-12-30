@@ -54,9 +54,9 @@ Use CUE as the configuration source of truth so schema, defaults, validation, an
 
 Extend the v1 AHP + TOPSIS pipeline so additional MCDA methods can be added later without replacing the overall CLI shape. Future methods such as ELECTRE, PROMETHEE, or VIKOR may require additional optional metadata or method-specific configuration beyond the v1 model.
 
-#### Bun and TypeScript for E2E Tests (v1)
+#### Python for E2E Tests (v1)
 
-Implement end-to-end tests in TypeScript with Bun so CLI scenarios can be expressed tersely while staying fast to run in CI.
+Use Python unittest to build Seer from the current checkout and verify CLI exit codes, standard output, and diagnostics against golden files.
 
 ## User experience and output
 

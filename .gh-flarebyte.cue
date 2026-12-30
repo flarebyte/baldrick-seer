@@ -41,8 +41,7 @@ repository: {
 devOutput: {color: "auto", style: "summary", showPassed: false}
 
 e2e: {
-	// Run make build-go first so the Bun suite tests the current checkout.
-	runtime: "bun"
+	runtime: "python3"
 	root:    "e2e"
 }
 

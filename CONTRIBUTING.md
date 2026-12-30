@@ -1,10 +1,13 @@
 # Contributing
 
+See the [README](README.md) for CLI usage and the [implementation design](doc/design/implementation.md) for the project structure.
+
 ## Development setup
 
 This repository uses:
 - Go for the CLI and unit tests
-- Bun + TypeScript for E2E tests
+- Python 3 and Go for E2E tests
+- Bun for TypeScript build and release tooling
 - Biome for TypeScript/tooling formatting and linting
 
 Build the CLI locally with:
@@ -69,6 +72,12 @@ and prints a package/function summary.
 ```text
 tmp/test-unit.coverage.html
 ```
+
+## End-to-end tests
+
+Run `gh flarebyte e2e` or `make test-e2e` from the repository root. The Python suite builds Seer from the current checkout in a temporary directory and checks CLI behavior against the committed golden files. It also runs shared repository checks.
+
+The shared checks and Python metadata pipeline come from Baldrick Reserve. Run `gh arrow sync --dry-run` to preview changes, `gh arrow sync` to apply them, and `gh arrow sync check` to verify alignment.
 
 ## Build metadata
 

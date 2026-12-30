@@ -67,6 +67,10 @@ build/
 tmp/
 *.log
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # TypeScript incremental builds
 *.tsbuildinfo
 

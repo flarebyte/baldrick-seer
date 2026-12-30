@@ -1,0 +1,40 @@
+locator: e2e/test_seer_smoke.py
+meta:
+  class_list:
+    - SeerSmokeTest
+  function_list: []
+  import_files_list:
+    - pathlib
+    - subprocess
+    - tempfile
+    - unittest
+  language: python
+  method_list:
+    - SeerSmokeTest.assert_failure
+    - SeerSmokeTest.assert_repeatable
+    - SeerSmokeTest.assert_success
+    - SeerSmokeTest.run_seer
+    - SeerSmokeTest.setUpClass
+    - SeerSmokeTest.test_generate_minimal_report
+    - SeerSmokeTest.test_generate_multiple_reports
+    - SeerSmokeTest.test_generate_rejects_empty_cue_directory
+    - SeerSmokeTest.test_generate_rejects_malformed_cue
+    - SeerSmokeTest.test_report_generation_is_repeatable
+    - SeerSmokeTest.test_validate_cue_directory
+    - SeerSmokeTest.test_validate_rejects_invalid_reference
+    - SeerSmokeTest.test_validate_requires_config
+    - SeerSmokeTest.test_validate_single_cue_file
+    - SeerSmokeTest.test_validate_success_is_repeatable
+    - SeerSmokeTest.test_validation_failure_is_repeatable
+  testcase_titles_list:
+    - SeerSmokeTest.test_generate_minimal_report
+    - SeerSmokeTest.test_generate_multiple_reports
+    - SeerSmokeTest.test_generate_rejects_empty_cue_directory
+    - SeerSmokeTest.test_generate_rejects_malformed_cue
+    - SeerSmokeTest.test_report_generation_is_repeatable
+    - SeerSmokeTest.test_validate_cue_directory
+    - SeerSmokeTest.test_validate_rejects_invalid_reference
+    - SeerSmokeTest.test_validate_requires_config
+    - SeerSmokeTest.test_validate_single_cue_file
+    - SeerSmokeTest.test_validate_success_is_repeatable
+    - SeerSmokeTest.test_validation_failure_is_repeatable

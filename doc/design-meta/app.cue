@@ -563,11 +563,11 @@ modules: ["design"]
     labels: ["design", "implementation", "v2"]
     markdown: "Extend the v1 AHP + TOPSIS pipeline so additional MCDA methods can be added later without replacing the overall CLI shape. Future methods such as ELECTRE, PROMETHEE, or VIKOR may require additional optional metadata or method-specific configuration beyond the v1 model."
   }
-  "testing.e2e.bun-typescript": {
-    name: "testing.e2e.bun-typescript"
-    title: "Bun and TypeScript for E2E Tests (v1)"
+  "testing.e2e.python": {
+    name: "testing.e2e.python"
+    title: "Python for E2E Tests (v1)"
     labels: ["design", "implementation", "testing", "v1"]
-    markdown: "Implement end-to-end tests in TypeScript with Bun so CLI scenarios can be expressed tersely while staying fast to run in CI."
+    markdown: "Use Python unittest to build Seer from the current checkout and verify CLI exit codes, standard output, and diagnostics against golden files."
   }
   "technology.architecture-choice": {
     name: "technology.architecture-choice"
@@ -904,7 +904,7 @@ reports: [
               #notesByName["stack.cli.cobra"].name,
               #notesByName["stack.cli.go"].name,
               #notesByName["stack.config.cue"].name,
-              #notesByName["testing.e2e.bun-typescript"].name,
+              #notesByName["testing.e2e.python"].name,
             ]
           },
         ]
@@ -1145,7 +1145,7 @@ notes: [
   #notesByName["strategy.growth-scenario-evaluation"],
   #notesByName["strategy.investment-decision"],
   #notesByName["system.extensibility.methods"],
-  #notesByName["testing.e2e.bun-typescript"],
+  #notesByName["testing.e2e.python"],
   #notesByName["technology.architecture-choice"],
   #notesByName["technology.infrastructure-strategy"],
   #notesByName["technology.platform-selection"],
@@ -1809,17 +1809,17 @@ relationships: [
     label: "enables"
   },
   {
-    from: #notesByName["testing.e2e.bun-typescript"].name
+    from: #notesByName["testing.e2e.python"].name
     to: #notesByName["execution.reproducibility"].name
     label: "supports"
   },
   {
-    from: #notesByName["testing.e2e.bun-typescript"].name
+    from: #notesByName["testing.e2e.python"].name
     to: #notesByName["call.reports.generate"].name
     label: "tests"
   },
   {
-    from: #notesByName["testing.e2e.bun-typescript"].name
+    from: #notesByName["testing.e2e.python"].name
     to: #notesByName["call.validation.input-config"].name
     label: "tests"
   },

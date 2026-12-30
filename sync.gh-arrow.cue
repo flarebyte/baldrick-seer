@@ -1,0 +1,23 @@
+version: 1
+files: [{
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/__init__.py"
+	destination: "e2e/repo_organisation/__init__.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_contributing.py"
+	destination: "e2e/repo_organisation/test_contributing.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_corkboard.py"
+	destination: "e2e/repo_organisation/test_corkboard.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_gitignore.py"
+	destination: "e2e/repo_organisation/test_gitignore.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_readme.py"
+	destination: "e2e/repo_organisation/test_readme.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_technical_design.py"
+	destination: "e2e/repo_organisation/test_technical_design.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/python/all/pipeline-python-test-maat.thoth.cue"
+	destination: "pipeline-python-test-maat.thoth.cue"
+}]

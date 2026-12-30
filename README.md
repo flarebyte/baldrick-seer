@@ -102,7 +102,7 @@ The repository now includes the full v1 CLI pipeline with:
 - TOPSIS scenario ranking
 - cross-scenario aggregation
 - markdown, JSON, and CSV rendering
-- Bun + TypeScript end-to-end tests
+- Python end-to-end tests
 
 ## Install
 

@@ -3,7 +3,7 @@
 .PHONY: build build-go build-dist test test-go test-unit test-race test-e2e \
 	lint lint-go lint-e2e format format-go format-e2e review coverage coverage-go \
 	doc-design doc-decision dup complexity release sec \
-	thoth-meta thoth-meta-go thoth-meta-go-test thoth-meta-ts-e2e \
+	thoth-meta thoth-meta-go thoth-meta-go-test thoth-meta-python-test \
 	check-tools install-tools-help help
 
 GO := go
@@ -61,10 +61,8 @@ coverage-go: test-unit
 	$(GO_ENV) $(GO) tool cover -html=$(COVER_PROFILE) -o $(COVER_HTML)
 	@printf "Coverage HTML: %s\n" "$(COVER_HTML)"
 
-test-e2e: build-go
-	mkdir -p $(TMP_DIR)
-	$(BUN_ENV) $(BUN) install
-	$(BUN_ENV) $(BUN) test ./e2e
+test-e2e:
+	$(GO_ENV) python3 -B -m unittest discover -s e2e
 
 lint: lint-go lint-e2e
 
@@ -123,7 +121,7 @@ release:
 sec:
 	semgrep scan --config auto
 
-thoth-meta: thoth-meta-go thoth-meta-go-test thoth-meta-ts-e2e
+thoth-meta: thoth-meta-go thoth-meta-go-test thoth-meta-python-test
 
 thoth-meta-go:
 	$(THOTH) run --config ./pipeline-go-maat.thoth.cue
@@ -131,11 +129,12 @@ thoth-meta-go:
 thoth-meta-go-test:
 	$(THOTH) run --config ./pipeline-go-test-maat.thoth.cue
 
-thoth-meta-ts-e2e:
-	$(THOTH) run --config ./pipeline-ts-e2e-maat.thoth.cue
+thoth-meta-python-test:
+	$(THOTH) run --config ./pipeline-python-test-maat.thoth.cue
 
 check-tools:
 	@printf "go=%s\n" "$$(command -v $(GO) >/dev/null 2>&1 && printf true || printf false)"
+	@printf "python3=%s\n" "$$(command -v python3 >/dev/null 2>&1 && printf true || printf false)"
 	@printf "bun=%s\n" "$$(command -v $(BUN) >/dev/null 2>&1 && printf true || printf false)"
 	@printf "golangci-lint=%s\n" "$$(command -v $(GOLINT) >/dev/null 2>&1 && printf true || printf false)"
 	@printf "flyb=%s\n" "$$(command -v flyb >/dev/null 2>&1 && printf true || printf false)"
@@ -147,6 +146,7 @@ check-tools:
 install-tools-help:
 	@printf "Install required tools:\n"
 	@printf "  go: https://go.dev/doc/install\n"
+	@printf "  python3: https://www.python.org/downloads/\n"
 	@printf "  bun: https://bun.sh/docs/installation\n"
 	@printf "  golangci-lint: https://golangci-lint.run/welcome/install/\n"
 	@printf "  flyb: install the flyb CLI used for doc generation.\n"
@@ -160,11 +160,11 @@ help:
 	@printf "  build        Build the E2E binary and release artifacts.\n"
 	@printf "  build-go     Build the Go CLI into .e2e-bin/ for local and E2E use.\n"
 	@printf "  build-dist   Build release binaries for macOS ARM64 and Linux AMD64 into build/.\n"
-	@printf "  test         Run Go tests and Bun E2E tests.\n"
+	@printf "  test         Run Go tests and Python E2E tests.\n"
 	@printf "  test-go      Run Go test targets.\n"
 	@printf "  test-unit    Run verbose Go tests and print coverage summary.\n"
 	@printf "  test-race    Run Go tests with the race detector.\n"
-	@printf "  test-e2e     Build the CLI and run Bun E2E tests.\n"
+	@printf "  test-e2e     Build the CLI and run Python E2E tests.\n"
 	@printf "  coverage     Generate the coverage HTML report.\n"
 	@printf "  coverage-go  Generate the Go coverage HTML report from test-unit output.\n"
 	@printf "  lint         Run Go linting and Biome checks.\n"
@@ -180,7 +180,7 @@ help:
 	@printf "  complexity   Show top Go and TypeScript files by complexity.\n"
 	@printf "  release      Run the local release helper script.\n"
 	@printf "  sec          Run Semgrep security scan.\n"
-	@printf "  thoth-meta   Refresh thoth metadata for Go, Go tests, and E2E TypeScript.\n"
+	@printf "  thoth-meta   Refresh thoth metadata for Go sources and Go and Python tests.\n"
 	@printf "  check-tools  Report required tool availability as key=value pairs.\n"
 	@printf "  install-tools-help  Show how to install required tools.\n"
 	@printf "  help         Show this help message.\n"
