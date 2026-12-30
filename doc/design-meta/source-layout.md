@@ -15,4 +15,4 @@ The pipeline uses stage interfaces to keep computation callable independently of
 
 Go unit tests sit beside their packages. Python CLI and repository checks live in `e2e/`, with CUE inputs and golden output in `testdata/`. `examples/` contains user-facing inputs, `script/` contains developer tooling, and `thoth-meta/` contains source metadata.
 
-Directory Canopy checks the production Go roots and requires `cmd/seer/main.go`. Package responsibilities guide contributions and review.
+Directory Canopy maps the implementation packages under `internal/`. Run `gh directory-canopy describe --all` for each package’s role and `gh directory-canopy filter pipeline` to find the files that implement the decision workflow.
