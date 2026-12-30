@@ -6,3 +6,5 @@ meta:
     - context
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  method_list:
+    - defaultModelValidatorValidateModel

@@ -15,6 +15,4 @@ class CorkboardTest(unittest.TestCase):
         self.assertTrue(board.is_dir(), "Expected .gh-corkboard to be a directory.")
         for name in ("agents", "index", "schemas", "skills", "topics"):
             with self.subTest(directory=name):
-                self.assertTrue(
-                    (board / name).is_dir(), f"Missing .gh-corkboard/{name}/."
-                )
+                self.assertTrue((board / name).is_dir(), f"Missing .gh-corkboard/{name}/.")

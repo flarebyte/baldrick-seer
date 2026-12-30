@@ -6,3 +6,7 @@ meta:
     - context
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  method_list:
+    - defaultRankingStrategySelectorSelect
+    - defaultRankingStrategySelectorStrategy
+    - v1RankingStrategyExecute

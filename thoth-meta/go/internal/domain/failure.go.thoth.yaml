@@ -15,3 +15,6 @@ meta:
   import_files_list:
     - errors
   language: go
+  method_list:
+    - commandFailureError
+    - commandFailureUnwrap

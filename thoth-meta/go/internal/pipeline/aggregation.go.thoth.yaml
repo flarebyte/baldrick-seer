@@ -8,3 +8,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - sort
   language: go
+  method_list:
+    - defaultScenarioAggregatorAggregateScenarios

@@ -14,3 +14,5 @@ meta:
     - path/filepath
     - sort
   language: go
+  method_list:
+    - defaultConfigLoaderLoadConfig

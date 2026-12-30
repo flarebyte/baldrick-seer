@@ -11,3 +11,5 @@ meta:
     - path/filepath
     - strings
   language: go
+  method_list:
+    - defaultReportRendererRenderReports

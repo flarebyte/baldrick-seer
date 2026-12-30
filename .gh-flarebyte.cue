@@ -54,6 +54,11 @@ build: {
 	targets: ["linux-amd64", "darwin-arm64"]
 }
 
+coverage: {
+	min:        85
+	enforceMin: true
+}
+
 release: {
 	version: "1.3.0"
 	tagPrefix:     "v"
