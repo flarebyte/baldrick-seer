@@ -1,0 +1,111 @@
+name: Go CLI release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified build to GitHub Releases
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      checksum: ${{ steps.release.outputs.checksum }}
+    steps:
+      - name: Require the default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: test "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install gh-flarebyte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh extension install flarebyte/gh-flarebyte --pin v0.38.0
+      - name: Test Go packages
+        run: gh flarebyte test
+      - name: Build release assets
+        id: release
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          metadata=$(python3 - <<'PY'
+          from pathlib import Path
+          from build_release import cue_block, cue_string, release_version
+
+          root = Path.cwd()
+          config = (root / ".gh-flarebyte.cue").read_text(encoding="utf-8")
+          release = cue_block(config, "release")
+          build = cue_block(config, "build")
+          prefix = cue_string(release, "tagPrefix", required=False) or "v"
+          checksum = cue_string(build, "checksumFile", required=False) or "checksums.txt"
+          print(prefix + release_version(root, release), Path(checksum).name, sep="\n")
+          PY
+          )
+          tag=${metadata%$'\n'*}
+          checksum=${metadata##*$'\n'}
+          git check-ref-format "refs/tags/$tag"
+          python3 build_release.py --output-dir release-assets
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'checksum=%s\n' "$checksum" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-assets
+          path: release-assets/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  publish:
+    name: Publish verified build
+    if: ${{ inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-assets
+          path: release-assets
+      - name: Bind tag to the build commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          CHECKSUM_FILE: ${{ needs.build.outputs.checksum }}
+        shell: bash
+        run: |
+          (cd release-assets && sha256sum --check -- "$CHECKSUM_FILE")
+          tag_ref="repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG"
+          if ! tag_sha=$(gh api "$tag_ref" --jq '.object.sha'); then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$GITHUB_SHA" --silent
+            tag_sha=$(gh api "$tag_ref" --jq '.object.sha')
+          fi
+          if [[ "$tag_sha" != "$GITHUB_SHA" ]]; then
+            echo "Release tag $RELEASE_TAG does not point to build commit $GITHUB_SHA." >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

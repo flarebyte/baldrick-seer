@@ -90,22 +90,27 @@ The build supports deterministic metadata injection through linker flags:
 make build VERSION=v1.0.0 COMMIT=$(git rev-parse --short HEAD) BUILD_DATE=2026-03-12T00:00:00Z
 ```
 
+## GitHub checks
+
+The [Reserve CI workflow](.github/workflows/ci.yml) runs Flarebyte lint, Go vet, Go race tests, and the Python E2E suite on Ubuntu for pull requests and pushes to `main`. Its job is named `CI passed`. Confirm that check on a pull request before syncing branch protection to GitHub.
+
 ## Release preparation
 
-Release preparation is intentionally local and explicit. The repository does not include CI workflows, goreleaser, containerization, or publishing automation.
+Run the [Go CLI release workflow](.github/workflows/release.yml) from the default branch. It runs the Go tests and uploads the build artifacts for inspection. Select **Publish** to create a GitHub release from that run's verified build.
 
-Typical local release-prep flow:
+The workflow reads the version, tag prefix, and targets from `.gh-flarebyte.cue`. The [shared Reserve builder](build_release.py) stamps the version, commit, and date and writes checksums. To build the same artifacts locally:
 
 ```sh
-make review
-make test-race
-make build-dist VERSION=... COMMIT=... BUILD_DATE=...
+gh flarebyte test
+python3 build_release.py --output-dir build/flarebyte
 ```
 
 The release build currently targets:
 
-- macOS ARM64
-- Linux AMD64
+- macOS ARM64 as `baldrick-seer-darwin-arm64`
+- Linux AMD64 as `baldrick-seer-linux-amd64`
+
+After publication, update the Homebrew formula to use the new macOS binary and its checksum. The installed command remains `seer`.
 
 ## Source layout
 

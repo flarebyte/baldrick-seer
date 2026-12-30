@@ -63,6 +63,6 @@ release: {
 	version: "1.3.0"
 	tagPrefix:     "v"
 	notesMode:     "generate-notes"
-	// The existing release helper publishes the version-stamped seer-* binaries.
+	// The GitHub release workflow publishes the version-stamped Reserve artifacts.
 	includeArtifacts: false
 }
