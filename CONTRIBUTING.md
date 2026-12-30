@@ -107,6 +107,16 @@ The release build currently targets:
 - macOS ARM64
 - Linux AMD64
 
+## Source layout
+
+See the [source layout](doc/design-meta/source-layout.md) for package responsibilities. With the [Directory Canopy extension](https://github.com/flarebyte/gh-directory-canopy) and Python 3 installed, run:
+
+```sh
+gh directory-canopy describe --all
+gh directory-canopy filter --all
+gh directory-canopy run --all
+```
+
 ## Design docs
 
 The product and execution design lives under:
