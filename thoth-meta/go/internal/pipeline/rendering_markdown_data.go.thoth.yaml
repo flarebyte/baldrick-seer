@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_markdown_data.go
 meta:
+  architecture_notes: Preserve configured presentation order while leaving computed scores unchanged.
   function_list:
     - filteredAlternativesForMarkdown
     - filteredCriteriaForMarkdown
@@ -14,3 +15,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - strings
   language: go
+  purpose: Prepare focused and ordered data for Markdown sections.
+  responsibilities: Select alternatives, scenarios, criteria, preferences, and evaluation values for the report.

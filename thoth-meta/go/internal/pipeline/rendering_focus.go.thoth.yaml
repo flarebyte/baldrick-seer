@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_focus.go
 meta:
+  architecture_notes: Select the report view without changing the ranking results used by other reports.
   function_list:
     - filterFinalRankingForReport
     - filterScenarioAlternativesForReport
@@ -8,3 +9,5 @@ meta:
   import_files_list:
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Apply report focus to computed results.
+  responsibilities: Filter scenario rankings, alternative entries, final rankings, and weights by configured names.

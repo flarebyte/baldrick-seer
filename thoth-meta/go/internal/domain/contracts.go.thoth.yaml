@@ -1,5 +1,8 @@
 locator: internal/domain/contracts.go
 meta:
+  architecture_notes: Keep shared result contracts independent of Cobra, CUE, and rendering formats.
   function_list: []
   import_files_list: []
   language: go
+  purpose: Define the public data exchanged by the CLI and application pipeline.
+  responsibilities: Describe requests, diagnostics, report definitions, validated summaries, and ranking results.

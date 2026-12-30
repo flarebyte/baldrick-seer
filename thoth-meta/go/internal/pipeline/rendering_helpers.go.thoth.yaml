@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_helpers.go
 meta:
+  architecture_notes: Reuse these helpers across renderers for consistent defaults and deterministic display.
   function_list:
     - allowedFocusedNames
     - canonicalScenarioWeights
@@ -19,3 +20,5 @@ meta:
     - strconv
     - strings
   language: go
+  purpose: Share report argument and presentation helpers.
+  responsibilities: Read options, build name filters, limit rows, format scores, and order report weights.

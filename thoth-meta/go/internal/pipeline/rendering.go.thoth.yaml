@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering.go
 meta:
+  architecture_notes: Keep filesystem writes in the report stage while format-specific renderers build content.
   function_list:
     - renderReport
     - resolveReportOutputPath
@@ -13,3 +14,5 @@ meta:
   language: go
   method_list:
     - defaultReportRendererRenderReports
+  purpose: Dispatch report generation and optional file output.
+  responsibilities: Render each configured report, resolve its destination, and write the content when requested.

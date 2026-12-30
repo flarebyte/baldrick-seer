@@ -1,5 +1,6 @@
 locator: internal/pipeline/failure.go
 meta:
+  architecture_notes: Translate pipeline-specific failures into the shared domain error model at stage boundaries.
   function_list:
     - NewExecutionFailure
     - NewInputFailure
@@ -11,3 +12,5 @@ meta:
   import_files_list:
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Construct diagnostic failures for the execution stages.
+  responsibilities: Create categorized input, validation, execution, and rendering errors and wrap stage failures.

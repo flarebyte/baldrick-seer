@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_sections.go
 meta:
+  architecture_notes: Keep structural checks reusable across specialized validators and run them before scoring.
   function_list:
     - countScenarioNames
     - hasName
@@ -10,3 +11,5 @@ meta:
     - fmt
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Provide common checks for the model structure.
+  responsibilities: Require key sections, detect duplicate names, and check supported criterion and report types.

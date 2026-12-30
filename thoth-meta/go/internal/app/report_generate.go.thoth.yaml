@@ -1,5 +1,6 @@
 locator: internal/app/report_generate.go
 meta:
+  architecture_notes: Keep rendering and file output in the pipeline behind the application entry point.
   function_list:
     - RunReportGenerate
   import_files_list:
@@ -7,3 +8,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - github.com/flarebyte/baldrick-seer/internal/pipeline
   language: go
+  purpose: Expose the report-generation use case to command adapters.
+  responsibilities: Delegate a report request to the default pipeline runner and return its result or error.

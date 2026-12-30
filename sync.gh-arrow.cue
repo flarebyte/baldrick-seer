@@ -24,6 +24,15 @@ files: [{
 	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_technical_design.py"
 	destination: "e2e/repo_organisation/test_technical_design.py"
 }, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/e2e/repo_organisation/test_thoth_meta.py"
+	destination: "e2e/repo_organisation/test_thoth_meta.py"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/all/pipeline-go-maat.thoth.cue"
+	destination: "pipeline-go-maat.thoth.cue"
+}, {
+	source:      "github:flarebyte:baldrick-reserve:shared/go/all/pipeline-go-test-maat.thoth.cue"
+	destination: "pipeline-go-test-maat.thoth.cue"
+}, {
 	source:      "github:flarebyte:baldrick-reserve:shared/python/all/pipeline-python-test-maat.thoth.cue"
 	destination: "pipeline-python-test-maat.thoth.cue"
 }]

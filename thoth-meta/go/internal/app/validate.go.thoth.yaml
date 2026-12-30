@@ -1,5 +1,6 @@
 locator: internal/app/validate.go
 meta:
+  architecture_notes: Keep command parsing outside the application entry point.
   function_list:
     - RunValidate
   import_files_list:
@@ -7,3 +8,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - github.com/flarebyte/baldrick-seer/internal/pipeline
   language: go
+  purpose: Expose the validation use case to command adapters.
+  responsibilities: Delegate a validation request to the default pipeline runner and return its result or error.

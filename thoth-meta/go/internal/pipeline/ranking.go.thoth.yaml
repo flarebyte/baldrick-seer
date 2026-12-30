@@ -1,5 +1,6 @@
 locator: internal/pipeline/ranking.go
 meta:
+  architecture_notes: Keep scenario orchestration separate from the ranking math and criterion conversion.
   function_list:
     - rankScenario
   import_files_list:
@@ -8,3 +9,5 @@ meta:
   language: go
   method_list:
     - defaultScenarioRankerRankScenarios
+  purpose: Produce a ranked alternative list for each scenario.
+  responsibilities: Group evaluations by scenario, prepare candidate values, apply constraints, and invoke TOPSIS.

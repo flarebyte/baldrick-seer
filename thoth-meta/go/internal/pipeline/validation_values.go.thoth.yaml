@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_values.go
 meta:
+  architecture_notes: Keep type rules centralized so ranking receives values that match declared criteria.
   function_list:
     - isIntegerValue
     - isNumericValue
@@ -15,3 +16,5 @@ meta:
     - fmt
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Validate criterion value types and constraint operators.
+  responsibilities: Check typed and raw evaluation values and produce diagnostics for incompatible values and operators.

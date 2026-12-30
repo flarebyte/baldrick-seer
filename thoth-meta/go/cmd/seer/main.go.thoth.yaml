@@ -1,8 +1,11 @@
 locator: cmd/seer/main.go
 meta:
+  architecture_notes: Keep process termination at the executable boundary so the CLI can be called from tests.
   function_list:
     - main
   import_files_list:
     - github.com/flarebyte/baldrick-seer/internal/cli
     - os
   language: go
+  purpose: Start the Seer process.
+  responsibilities: Pass command-line arguments and standard streams to the CLI and propagate its exit status.

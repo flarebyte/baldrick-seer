@@ -1,5 +1,6 @@
 locator: internal/pipeline/aggregation.go
 meta:
+  architecture_notes: Run aggregation after scenario ranking so cross-scenario weighting stays independent of TOPSIS.
   function_list:
     - aggregateScenarioResults
     - aggregationWeights
@@ -10,3 +11,5 @@ meta:
   language: go
   method_list:
     - defaultScenarioAggregatorAggregateScenarios
+  purpose: Combine rankings across scenarios.
+  responsibilities: Resolve scenario weights and aggregate scores into the final alternative ranking.

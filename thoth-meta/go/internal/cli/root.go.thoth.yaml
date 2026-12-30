@@ -1,5 +1,6 @@
 locator: internal/cli/root.go
 meta:
+  architecture_notes: Inject application functions into command construction so command wiring can be tested independently.
   function_list:
     - NewRootCmd
     - configFlagUsage
@@ -22,3 +23,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - github.com/spf13/cobra
   language: go
+  purpose: Define Seer's Cobra command tree.
+  responsibilities: Register validate and report commands, bind configuration flags, and supply command help and examples.

@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_sections_scenarios.go
 meta:
+  architecture_notes: Use catalog and scenario membership to validate cross-references before ranking.
   function_list:
     - validateCriteriaCatalog
     - validateEvaluations
@@ -10,3 +11,5 @@ meta:
     - fmt
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Validate scenario definitions and alternative evaluations.
+  responsibilities: Check the criteria catalog, constraints, scenario references, and evaluated alternatives.

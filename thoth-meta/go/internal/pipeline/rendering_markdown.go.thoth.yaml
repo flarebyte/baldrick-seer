@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_markdown.go
 meta:
+  architecture_notes: Separate report composition from data selection and section-level formatting.
   function_list:
     - markdownDocumentTitle
     - markdownReportSettings
@@ -10,3 +11,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - strings
   language: go
+  purpose: Assemble human-readable Markdown reports.
+  responsibilities: Resolve document options and titles, then compose the selected problem, ranking, and explanation sections.

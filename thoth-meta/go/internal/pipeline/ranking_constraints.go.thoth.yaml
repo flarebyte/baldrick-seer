@@ -1,7 +1,10 @@
 locator: internal/pipeline/ranking_constraints.go
 meta:
+  architecture_notes: Filter infeasible alternatives before TOPSIS computes relative scores.
   function_list:
     - alternativeViolatesConstraints
     - constraintMatches
   import_files_list: []
   language: go
+  purpose: Evaluate hard scenario constraints for alternatives.
+  responsibilities: Look up criterion values and apply the configured operators to determine exclusions.

@@ -1,5 +1,6 @@
 locator: internal/pipeline/run.go
 meta:
+  architecture_notes: Keep the workflow behind injectable stages so execution order can be tested independently.
   function_list:
     - NewDefaultRunner
     - buildCommandResult
@@ -12,3 +13,5 @@ meta:
     - runnerRunValidate
     - runnerloadAndValidate
     - runnerrankingStrategySelector
+  purpose: Orchestrate validation and report generation.
+  responsibilities: Wire default stages, load and validate input, execute ranking and aggregation, and assemble command results.

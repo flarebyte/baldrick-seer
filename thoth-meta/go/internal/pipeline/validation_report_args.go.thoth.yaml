@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_report_args.go
 meta:
+  architecture_notes: Share option definitions with report rendering so supported values stay consistent.
   function_list:
     - allowedCSVColumnNames
     - isBooleanString
@@ -13,3 +14,5 @@ meta:
     - strconv
     - strings
   language: go
+  purpose: Validate format-specific report options.
+  responsibilities: Check allowed argument names and values, including booleans, positive counts, and CSV column selections.

@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_values.go
 meta:
+  architecture_notes: Index evaluation data once so reporting code can retrieve values alongside ranking rows.
   function_list:
     - buildEvaluationValueLookup
     - canonicalEvaluations
@@ -10,3 +11,5 @@ meta:
     - sort
     - strconv
   language: go
+  purpose: Prepare criterion values for report formats.
+  responsibilities: Build a focused lookup from scenario and alternative evaluations and render raw values as text.

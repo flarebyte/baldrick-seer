@@ -1,5 +1,6 @@
 locator: internal/pipeline/weighting.go
 meta:
+  architecture_notes: Keep criterion preference weighting separate from TOPSIS alternative scoring.
   function_list:
     - activeCriterionNames
     - buildPairwiseMatrix
@@ -13,3 +14,5 @@ meta:
   language: go
   method_list:
     - defaultCriteriaWeighterWeightCriteria
+  purpose: Derive scenario criterion weights with AHP.
+  responsibilities: Build reciprocal comparison matrices, normalize columns, and produce ordered criterion weights.

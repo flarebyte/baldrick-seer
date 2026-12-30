@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_json.go
 meta:
+  architecture_notes: Use format-specific payload types so JSON presentation can evolve independently of pipeline contracts.
   function_list:
     - buildJSONAlternatives
     - buildJSONCriteria
@@ -14,3 +15,5 @@ meta:
     - encoding/json
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Serialize decision results and selected context as JSON.
+  responsibilities: Resolve report options and construct JSON views for rankings, weights, scenarios, criteria, and evaluations.

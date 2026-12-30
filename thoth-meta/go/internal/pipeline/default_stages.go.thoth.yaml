@@ -1,5 +1,6 @@
 locator: internal/pipeline/default_stages.go
 meta:
+  architecture_notes: Keep CUE and filesystem loading behind the ConfigLoader interface so downstream stages use typed data.
   function_list:
     - cueLoadTarget
     - cueTopLevelFields
@@ -16,3 +17,5 @@ meta:
   language: go
   method_list:
     - defaultConfigLoaderLoadConfig
+  purpose: Provide default stage types and load CUE decision configs.
+  responsibilities: Resolve file and directory inputs, load concrete CUE values, and decode them into the execution model.

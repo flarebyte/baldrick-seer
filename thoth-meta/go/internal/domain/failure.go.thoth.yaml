@@ -1,5 +1,6 @@
 locator: internal/domain/failure.go
 meta:
+  architecture_notes: Centralize error presentation so pipeline stages and CLI commands share the same failure semantics.
   function_list:
     - AsCommandFailure
     - ExitCodeForCategory
@@ -18,3 +19,5 @@ meta:
   method_list:
     - commandFailureError
     - commandFailureUnwrap
+  purpose: Provide structured command failures and their user-facing presentation.
+  responsibilities: Carry diagnostic context, classify errors, map failures to exit codes, and generate guidance.

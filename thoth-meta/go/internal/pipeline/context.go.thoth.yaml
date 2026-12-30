@@ -1,7 +1,10 @@
 locator: internal/pipeline/context.go
 meta:
+  architecture_notes: Share cancellation handling across stages to keep diagnostics consistent.
   function_list:
     - checkContext
   import_files_list:
     - context
   language: go
+  purpose: Detect cancellation at pipeline boundaries.
+  responsibilities: Check the execution context and turn cancellation into a structured failure with location context.

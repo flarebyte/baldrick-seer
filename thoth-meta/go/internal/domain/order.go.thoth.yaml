@@ -1,5 +1,6 @@
 locator: internal/domain/order.go
 meta:
+  architecture_notes: Keep deterministic ordering in the shared domain layer so different renderers can reuse it.
   function_list:
     - CanonicalAggregatedRankingResult
     - CanonicalCommandResult
@@ -13,3 +14,5 @@ meta:
   import_files_list:
     - sort
   language: go
+  purpose: Normalize output ordering for command results.
+  responsibilities: Sort diagnostics, names, report definitions, and nested ranking and summary data.

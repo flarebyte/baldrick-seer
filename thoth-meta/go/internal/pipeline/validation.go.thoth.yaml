@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation.go
 meta:
+  architecture_notes: Finish validation before weighting or ranking so numerical stages operate on checked inputs.
   function_list:
     - validateLoadedConfig
   import_files_list:
@@ -8,3 +9,5 @@ meta:
   language: go
   method_list:
     - defaultModelValidatorValidateModel
+  purpose: Coordinate validation of the loaded decision model.
+  responsibilities: Run section and semantic validators and return diagnostics and a validated model summary.

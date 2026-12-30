@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_markdown_sections.go
 meta:
+  architecture_notes: Keep section formatting separate from report option parsing and ranking calculations.
   function_list:
     - writeMarkdownAggregationWeightsSection
     - writeMarkdownAlternativesSection
@@ -21,3 +22,5 @@ meta:
     - strconv
     - strings
   language: go
+  purpose: Write the sections of a Markdown decision report.
+  responsibilities: Render problem context, rankings, weights, exclusions, evaluation notes, and trade-offs.

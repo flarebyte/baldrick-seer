@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_markdown_labels.go
 meta:
+  architecture_notes: Centralize display-name precedence so all Markdown sections label the same entities consistently.
   function_list:
     - alternativeLabel
     - alternativeLabelByName
@@ -13,3 +14,5 @@ meta:
     - scenarioTitleByName
   import_files_list: []
   language: go
+  purpose: Resolve readable names for Markdown output.
+  responsibilities: Look up labels and titles and fall back to available identifiers when display text is missing.

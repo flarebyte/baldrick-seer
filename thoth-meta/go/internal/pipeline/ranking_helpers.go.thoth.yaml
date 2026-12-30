@@ -1,7 +1,10 @@
 locator: internal/pipeline/ranking_helpers.go
 meta:
+  architecture_notes: Use consistent ordering at ranking boundaries to keep equivalent runs reproducible.
   function_list:
     - canonicalAlternativeEvaluations
   import_files_list:
     - sort
   language: go
+  purpose: Provide ranking data helpers and stable candidate ordering.
+  responsibilities: Define the scored-alternative representation and canonicalize alternative evaluations.

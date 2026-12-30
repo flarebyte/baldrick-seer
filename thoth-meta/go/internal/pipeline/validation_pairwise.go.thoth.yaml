@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_pairwise.go
 meta:
+  architecture_notes: Check pairwise coverage before the weighting stage constructs its comparison matrix.
   function_list:
     - canonicalPairKey
     - expectedAHPPairs
@@ -8,3 +9,5 @@ meta:
     - fmt
     - github.com/flarebyte/baldrick-seer/internal/domain
   language: go
+  purpose: Validate AHP preference comparisons.
+  responsibilities: Calculate required criterion pairs, normalize pair keys, and flag missing or invalid comparisons.

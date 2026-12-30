@@ -1,5 +1,6 @@
 locator: internal/pipeline/strategy.go
 meta:
+  architecture_notes: Keep method selection behind an interface so new methods can be added without restructuring the runner.
   function_list:
     - newDefaultRankingStrategySelector
   import_files_list:
@@ -10,3 +11,5 @@ meta:
     - defaultRankingStrategySelectorSelect
     - defaultRankingStrategySelectorStrategy
     - v1RankingStrategyExecute
+  purpose: Select and execute the configured ranking strategy.
+  responsibilities: Resolve the supported ranking method and compose weighting and ranking for the v1 strategy.

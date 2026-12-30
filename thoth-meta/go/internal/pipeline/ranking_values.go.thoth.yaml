@@ -1,7 +1,10 @@
 locator: internal/pipeline/ranking_values.go
 meta:
+  architecture_notes: Use a shared conversion layer so ranking handles criterion types consistently.
   function_list:
     - normalizeCriterionValue
     - numericValue
   import_files_list: []
   language: go
+  purpose: Convert typed criterion values into scoring inputs.
+  responsibilities: Normalize criterion values according to their declared type and extract numeric values.

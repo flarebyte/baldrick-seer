@@ -1,5 +1,6 @@
 locator: internal/pipeline/rendering_csv.go
 meta:
+  architecture_notes: Keep CSV column layout and record serialization separate from scoring and other formats.
   function_list:
     - csvColumnsIncludeCriterionData
     - csvRecord
@@ -13,3 +14,5 @@ meta:
     - strconv
     - strings
   language: go
+  purpose: Render rankings and selected criterion data as CSV.
+  responsibilities: Resolve columns, describe the CSV schema, and build scenario and final ranking records.

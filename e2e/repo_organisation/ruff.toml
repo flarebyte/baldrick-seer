@@ -8,4 +8,5 @@ exclude = [
     "test_gitignore.py",
     "test_readme.py",
     "test_technical_design.py",
+    "test_thoth_meta.py",
 ]

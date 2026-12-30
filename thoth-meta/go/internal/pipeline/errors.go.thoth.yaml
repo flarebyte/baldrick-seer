@@ -1,6 +1,9 @@
 locator: internal/pipeline/errors.go
 meta:
+  architecture_notes: Give callers stable causes to inspect while allowing stages to attach diagnostics.
   function_list: []
   import_files_list:
     - errors
   language: go
+  purpose: Define stable pipeline failure causes.
+  responsibilities: Declare sentinel errors for input loading, validation, scoring, aggregation, rendering, and cancellation.

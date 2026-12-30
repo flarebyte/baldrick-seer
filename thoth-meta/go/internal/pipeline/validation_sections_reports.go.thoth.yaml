@@ -1,5 +1,6 @@
 locator: internal/pipeline/validation_sections_reports.go
 meta:
+  architecture_notes: Catch report and aggregation configuration errors before generating or writing output.
   function_list:
     - validateAggregation
     - validateReportFilepath
@@ -10,3 +11,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - path/filepath
   language: go
+  purpose: Validate report definitions and aggregation settings.
+  responsibilities: Check report destinations, focus references, and scenario weights against the model.

@@ -1,5 +1,6 @@
 locator: internal/cli/output.go
 meta:
+  architecture_notes: Accept caller-provided streams and return an exit code instead of terminating the process.
   function_list:
     - Execute
     - renderReportGenerateSuccess
@@ -8,3 +9,5 @@ meta:
     - github.com/flarebyte/baldrick-seer/internal/domain
     - io
   language: go
+  purpose: Adapt command execution to process output and status.
+  responsibilities: Execute the root command, render success responses, and present failures on stderr.

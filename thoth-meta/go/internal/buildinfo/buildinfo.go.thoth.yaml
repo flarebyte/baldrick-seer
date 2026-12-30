@@ -1,7 +1,10 @@
 locator: internal/buildinfo/buildinfo.go
 meta:
+  architecture_notes: Linker flags can replace the defaults without changing the command code.
   function_list:
     - String
   import_files_list:
     - fmt
   language: go
+  purpose: Provide build identity for version output.
+  responsibilities: Store version, commit, and build date values and format them for display.

@@ -1,5 +1,6 @@
 locator: internal/pipeline/ranking_topsis.go
 meta:
+  architecture_notes: Keep distance and score calculations independent of report rendering and configuration loading.
   function_list:
     - buildWeightedNormalizedMatrix
     - euclideanDistance
@@ -10,3 +11,5 @@ meta:
     - math
     - sort
   language: go
+  purpose: Implement TOPSIS scoring for alternatives.
+  responsibilities: Build a weighted normalized decision matrix, find ideal solutions, and calculate distance-based scores.
