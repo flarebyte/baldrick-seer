@@ -19,6 +19,7 @@ for check in format lint cov cc complex meta e2e version; do
 done
 run_check gh flarebyte repo audit
 run_check gh arrow sync check
+run_check gh dependency-pulse list go --check
 
 printf '\n==> Checking branch\n'
 branch=$(git symbolic-ref --quiet --short HEAD) || branch=
