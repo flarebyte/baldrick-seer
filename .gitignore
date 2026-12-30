@@ -87,3 +87,4 @@ tmp/
 
 coverage/
 .golangci-lint-cache/
+/.gh-corkboard/
