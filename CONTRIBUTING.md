@@ -5,6 +5,7 @@ See the [README](README.md) for CLI usage and the [implementation design](doc/de
 ## Development setup
 
 This repository uses:
+
 - Go for the CLI and unit tests
 - Python 3 and Go for E2E tests
 - Bun for TypeScript build and release tooling
@@ -102,6 +103,7 @@ make build-dist VERSION=... COMMIT=... BUILD_DATE=...
 ```
 
 The release build currently targets:
+
 - macOS ARM64
 - Linux AMD64
 

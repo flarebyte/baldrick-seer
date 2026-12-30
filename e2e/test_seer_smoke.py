@@ -27,6 +27,7 @@ class SeerSmokeTest(unittest.TestCase):
         result = subprocess.run(
             [str(self.binary), *args],
             cwd=ROOT,
+            check=False,
             capture_output=True,
             timeout=10,
         )

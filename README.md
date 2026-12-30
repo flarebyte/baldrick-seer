@@ -9,6 +9,7 @@ Scenario-based decision support for comparing alternatives across multiple crite
 `baldrick-seer` is designed for decisions where one answer must survive more than one situation.
 
 Instead of asking "what is the best option overall?", it lets you ask:
+
 - which option is best for a startup?
 - which option is best for a regulated environment?
 - which option still looks good when the context changes?
@@ -50,6 +51,7 @@ The v1 design is centered on a CLI that reads a structured CUE configuration, va
 ### Validation
 
 The v1 design expects the CLI to catch problems early, including:
+
 - invalid config structure
 - unknown references
 - broken pairwise comparisons
@@ -69,6 +71,7 @@ The v1 design expects the CLI to catch problems early, including:
 ## What is not the focus of v1
 
 These are intentionally treated as later extensions in the current design:
+
 - robustness-focused post-analysis
 - sensitivity analysis as part of the ranking workflow
 - ELECTRE as an alternative ranking method
@@ -77,6 +80,7 @@ These are intentionally treated as later extensions in the current design:
 ## Example shape
 
 The current design examples use a scenario-based MCDA model with:
+
 - one problem definition
 - a criteria catalog
 - a list of alternatives
@@ -85,6 +89,7 @@ The current design examples use a scenario-based MCDA model with:
 - a list of requested reports
 
 See:
+
 - [Overview](./doc/design/overview.md)
 - [Examples](./doc/design/examples.md)
 - [Glossary](./doc/design/glossary.md)
@@ -95,6 +100,7 @@ See:
 ## Status
 
 The repository now includes the full v1 CLI pipeline with:
+
 - Go CLI implementation
 - Cobra command wiring
 - CUE loading and validation
@@ -140,6 +146,7 @@ build/
 ```
 
 `make build-dist` currently produces:
+
 - `seer-darwin-arm64`
 - `seer-linux-amd64`
 - `checksums.txt`
@@ -163,6 +170,7 @@ seer validate --config testdata/config_split
 ## Quick start examples
 
 If you want a working model to copy and adapt, start with:
+
 - [examples/hello-world.cue](./examples/hello-world.cue) for the smallest single-file markdown example
 - [examples/hello-world-json.cue](./examples/hello-world-json.cue) for a minimal JSON report example
 - [examples/hello-world-package](./examples/hello-world-package) for a split CUE package loaded from a directory
@@ -178,6 +186,7 @@ seer report generate --config examples/hello-world-package
 ```
 
 These examples are intentionally small:
+
 - one criterion
 - one alternative
 - one scenario
@@ -188,6 +197,7 @@ They are meant as a quick-start baseline, not a full demonstration of the v1 fea
 ## Output formats
 
 `seer report generate` currently renders:
+
 - Markdown as a standalone, source-backed decision report
 - JSON as a standalone, source-backed machine-readable report
 - CSV for spreadsheet and analytics workflows
@@ -197,6 +207,7 @@ The output is deterministic across repeated runs for the same input.
 ## Validation behavior
 
 `seer validate` checks the loaded model before any ranking or report generation. Current validation covers:
+
 - top-level structure
 - duplicate names
 - reference resolution
@@ -210,6 +221,7 @@ Validation failures return deterministic error output with concise remediation g
 ## Learn more
 
 See:
+
 - [Overview](./doc/design/overview.md)
 - [Examples](./doc/design/examples.md)
 - [Glossary](./doc/design/glossary.md)
@@ -227,6 +239,7 @@ Contributor workflow, development commands, coverage, and release-preparation no
 Many decision tools are either too simple for real trade-offs or too heavy for day-to-day use.
 
 The goal here is a middle ground:
+
 - explicit enough to be reliable
 - readable enough to edit
 - structured enough to automate

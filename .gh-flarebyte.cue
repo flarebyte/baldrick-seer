@@ -55,7 +55,7 @@ build: {
 }
 
 release: {
-	versionSource: "main.project.yaml"
+	version: "1.3.0"
 	tagPrefix:     "v"
 	notesMode:     "generate-notes"
 	// The existing release helper publishes the version-stamped seer-* binaries.
