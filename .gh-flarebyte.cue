@@ -38,7 +38,7 @@ repository: {
 	}
 }
 
-devOutput: {color: "auto", style: "summary", showPassed: false}
+devOutput: {color: "auto", style: "summary", showPassed: true}
 
 e2e: {
 	runtime: "python3"
