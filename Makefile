@@ -2,7 +2,7 @@
 
 .PHONY: build build-go build-dist test test-go test-unit test-race test-e2e \
 	lint lint-go lint-e2e format format-go format-e2e review coverage coverage-go \
-	doc-design doc-decision dup complexity release sec \
+	doc-design doc-decision dup complexity sec \
 	thoth-meta thoth-meta-go thoth-meta-go-test thoth-meta-python-test \
 	check-tools install-tools-help help
 
@@ -15,7 +15,6 @@ GO_CACHE_DIR := $(ROOT_DIR)/.gocache
 GO_MOD_CACHE_DIR := $(ROOT_DIR)/.gomodcache
 GO_LINT_CACHE_DIR := $(ROOT_DIR)/.golangci-lint-cache
 E2E_BIN_DIR := $(ROOT_DIR)/.e2e-bin
-BUILD_DIR := $(ROOT_DIR)/build
 SEER := $(E2E_BIN_DIR)/seer
 GO_PACKAGES := ./...
 GO_ENV := GOTOOLCHAIN=local GOCACHE=$(GO_CACHE_DIR) GOMODCACHE=$(GO_MOD_CACHE_DIR)
@@ -38,9 +37,7 @@ build-go:
 	$(GO_ENV) $(GO) build -ldflags "$(GO_LDFLAGS)" -o $(E2E_BIN_DIR)/seer ./cmd/seer
 
 build-dist:
-	mkdir -p $(TMP_DIR)
-	mkdir -p $(BUILD_DIR)
-	$(BUN_ENV) $(BUN) run build-go.ts
+	$(GO_ENV) gh flarebyte build
 
 test: test-go test-e2e
 
@@ -115,9 +112,6 @@ complexity:
 	scc --sort complexity --by-file -i go . | head -n 15
 	scc --sort complexity --by-file -i ts . | head -n 15
 
-release:
-	$(BUN_ENV) $(BUN) run release-go.ts
-
 sec:
 	semgrep scan --config auto
 
@@ -159,7 +153,7 @@ help:
 	@printf "Targets:\n"
 	@printf "  build        Build the E2E binary and release artifacts.\n"
 	@printf "  build-go     Build the Go CLI into .e2e-bin/ for local and E2E use.\n"
-	@printf "  build-dist   Build release binaries for macOS ARM64 and Linux AMD64 into build/.\n"
+	@printf "  build-dist   Build the configured distribution targets with gh flarebyte.\n"
 	@printf "  test         Run Go tests and Python E2E tests.\n"
 	@printf "  test-go      Run Go test targets.\n"
 	@printf "  test-unit    Run verbose Go tests and print coverage summary.\n"
@@ -178,7 +172,6 @@ help:
 	@printf "  doc-decision Validate decision configs and regenerate markdown decision reports.\n"
 	@printf "  dup          Run duplicate code detection.\n"
 	@printf "  complexity   Show top Go and TypeScript files by complexity.\n"
-	@printf "  release      Run the local release helper script.\n"
 	@printf "  sec          Run Semgrep security scan.\n"
 	@printf "  thoth-meta   Refresh thoth metadata for Go sources and Go and Python tests.\n"
 	@printf "  check-tools  Report required tool availability as key=value pairs.\n"

@@ -139,22 +139,22 @@ The local development CLI binary is written to:
 
 If you build from source and want to run `seer` directly, add `.e2e-bin/` to your shell `PATH`.
 
-Release binaries for supported operating systems are written to:
+Flarebyte writes distribution builds for supported operating systems to:
 
 ```text
-build/
+build/flarebyte/
 ```
 
-`make build-dist` currently produces:
+`gh flarebyte build` produces:
 
-- `seer-darwin-arm64`
-- `seer-linux-amd64`
+- `baldrick-seer-darwin-arm64` and its archive
+- `baldrick-seer-linux-amd64` and its archive
 - `checksums.txt`
 
-You can embed build metadata when needed:
+You can embed build metadata in a local development binary when needed:
 
 ```sh
-make build VERSION=v1.0.0 COMMIT=$(git rev-parse --short HEAD) BUILD_DATE=2026-03-12T00:00:00Z
+make build-go VERSION=v1.0.0 COMMIT=$(git rev-parse --short HEAD) BUILD_DATE=2026-03-12T00:00:00Z
 ```
 
 ## CLI usage

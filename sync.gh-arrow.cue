@@ -1,8 +1,5 @@
 version: 1
 files: [{
-	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/build_release.py"
-	destination: "build_release.py"
-}, {
 	source:      "github:flarebyte:baldrick-reserve:shared/go/cli/ci.yml"
 	destination: ".github/workflows/ci.yml"
 }, {

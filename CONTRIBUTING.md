@@ -8,8 +8,7 @@ This repository uses:
 
 - Go for the CLI and unit tests
 - Python 3 and Go for E2E tests
-- Bun for TypeScript build and release tooling
-- Biome for TypeScript/tooling formatting and linting
+- Bun and Biome for tooling formatting and linting
 
 Build the CLI locally with:
 
@@ -96,13 +95,11 @@ The [Reserve CI workflow](.github/workflows/ci.yml) runs `gh flarebyte lint`, `g
 
 ## Release preparation
 
-Run the [Go CLI release workflow](.github/workflows/release.yml) from the default branch. It runs the Go tests and uploads the build artifacts for inspection. Select **Publish** to create a GitHub release from that run's verified build.
-
-The workflow reads the version, tag prefix, and targets from `.gh-flarebyte.cue`. The [shared Reserve builder](build_release.py) stamps the version, commit, and date and writes checksums. To build the same artifacts locally:
+Run the [Go CLI release verification workflow](.github/workflows/release.yml) from the default branch to test and build the configured targets with Flarebyte. To build the same artifacts locally:
 
 ```sh
 gh flarebyte test
-python3 build_release.py --output-dir build/flarebyte
+gh flarebyte build
 ```
 
 The release build currently targets:
@@ -110,7 +107,7 @@ The release build currently targets:
 - macOS ARM64 as `baldrick-seer-darwin-arm64`
 - Linux AMD64 as `baldrick-seer-linux-amd64`
 
-After publication, update the Homebrew formula to use the new macOS binary and its checksum. The installed command remains `seer`.
+Publishing binaries through `gh flarebyte release` is pending two gaps in v0.38.0. Its Go builder leaves Seer's embedded version, commit, and date at their development defaults, and its publisher does not explicitly bind the tag to the build commit. Corkboard tracks both under `gh-flarebyte-go-release`. Once the official command supports publishing Seer, update the Homebrew formula to the published macOS asset and checksum. The installed command remains `seer`.
 
 ## Source layout
 

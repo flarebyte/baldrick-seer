@@ -63,6 +63,6 @@ release: {
 	version: "1.3.0"
 	tagPrefix:     "v"
 	notesMode:     "generate-notes"
-	// The GitHub release workflow publishes the version-stamped Reserve artifacts.
+	// Binary publishing is pending Flarebyte build stamping and release commit binding.
 	includeArtifacts: false
 }
