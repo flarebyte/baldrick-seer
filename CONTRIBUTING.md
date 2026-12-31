@@ -92,7 +92,7 @@ make build VERSION=v1.0.0 COMMIT=$(git rev-parse --short HEAD) BUILD_DATE=2026-0
 
 ## GitHub checks
 
-The [Reserve CI workflow](.github/workflows/ci.yml) runs Flarebyte lint, Go vet, Go race tests, and the Python E2E suite on Ubuntu for pull requests and pushes to `main`. Its job is named `CI passed`. Confirm that check on a pull request before syncing branch protection to GitHub.
+The [Reserve CI workflow](.github/workflows/ci.yml) runs `gh flarebyte lint`, `gh flarebyte test`, and `gh flarebyte e2e` on Ubuntu for pull requests and pushes to `main`. Its job is named `CI passed`. Confirm that check on a pull request before syncing branch protection to GitHub.
 
 ## Release preparation
 

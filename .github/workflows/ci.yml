@@ -31,11 +31,7 @@ jobs:
         run: gh extension install flarebyte/gh-flarebyte --pin v0.38.0
       - name: Run Flarebyte lint
         run: gh flarebyte lint
-      - name: Vet Go packages
-        run: go vet ./...
-      - name: Run Go tests with the race detector
-        run: go test -race ./...
+      - name: Run Go tests
+        run: gh flarebyte test
       - name: Run Python end-to-end tests
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: gh flarebyte e2e
