@@ -60,9 +60,10 @@ coverage: {
 }
 
 release: {
-	version: "1.3.0"
-	tagPrefix:     "v"
-	notesMode:     "generate-notes"
-	// Binary publishing is pending Flarebyte build stamping and release commit binding.
-	includeArtifacts: false
+	versionSource:    "internal/buildinfo/version.json"
+	tagPrefix:        "v"
+	notesMode:        "generate-notes"
+	includeArtifacts: true
+	artifactDir:      "build/flarebyte"
+	includeChecksums: true
 }

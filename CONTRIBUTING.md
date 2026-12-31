@@ -95,7 +95,9 @@ The [Reserve CI workflow](.github/workflows/ci.yml) runs `gh flarebyte lint`, `g
 
 ## Release preparation
 
-Run the [Go CLI release verification workflow](.github/workflows/release.yml) from the default branch to test and build the configured targets with Flarebyte. To build the same artifacts locally:
+Set the release version in [internal/buildinfo/version.json](internal/buildinfo/version.json). Flarebyte reads that file for the GitHub tag, and Seer embeds it for `seer -v`. Go supplies the VCS revision for builds from a Git checkout.
+
+To test and build the configured targets locally:
 
 ```sh
 gh flarebyte test
@@ -107,7 +109,9 @@ The release build currently targets:
 - macOS ARM64 as `baldrick-seer-darwin-arm64`
 - Linux AMD64 as `baldrick-seer-linux-amd64`
 
-Publishing binaries through `gh flarebyte release` is pending two gaps in v0.38.0. Its Go builder leaves Seer's embedded version, commit, and date at their development defaults, and its publisher does not explicitly bind the tag to the build commit. Corkboard tracks both under `gh-flarebyte-go-release`. Once the official command supports publishing Seer, update the Homebrew formula to the published macOS asset and checksum. The installed command remains `seer`.
+Push the configured `v<version>` tag for the commit to release, then run the [Go CLI release workflow](.github/workflows/release.yml) from the default branch at that commit. The workflow verifies the tag before running `gh flarebyte release`. After publication, update the Homebrew formula with the published macOS asset and checksum. The installed command remains `seer`.
+
+Flarebyte v0.38.0 does not inject a build timestamp into Seer or enforce the tag-to-checkout match itself. The workflow performs the tag check, and `seer -v` leaves the build date as `unknown` unless explicitly supplied.
 
 ## Source layout
 

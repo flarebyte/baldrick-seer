@@ -1,10 +1,13 @@
 locator: internal/buildinfo/buildinfo.go
 meta:
-  architecture_notes: Linker flags can replace the defaults without changing the command code.
+  architecture_notes: Seer embeds the version source that Flarebyte uses for the release tag and reads the revision from Go's VCS metadata. Linker overrides still support local builds.
   function_list:
     - String
   import_files_list:
+    - embed
+    - encoding/json
     - fmt
+    - runtime/debug
   language: go
   purpose: Provide build identity for version output.
-  responsibilities: Store version, commit, and build date values and format them for display.
+  responsibilities: Resolve the release version and VCS revision and format them alongside the build date for display.

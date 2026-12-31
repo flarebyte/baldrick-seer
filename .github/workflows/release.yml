@@ -1,4 +1,4 @@
-name: Verify Go CLI release build
+name: Go CLI release
 
 on:
   workflow_dispatch:
@@ -12,9 +12,11 @@ concurrency:
 
 jobs:
   build:
-    name: Verify and build
+    name: Verify and publish
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Require the default branch
         env:
@@ -24,6 +26,16 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Verify the release tag
+        shell: bash
+        run: |
+          # Keep the verified tag aligned with the version source and prefix Flarebyte uses.
+          grep -Eq '^[[:space:]]+versionSource:[[:space:]]+"internal/buildinfo/version\.json"[[:space:]]*$' .gh-flarebyte.cue
+          grep -Eq '^[[:space:]]+tagPrefix:[[:space:]]+"v"[[:space:]]*$' .gh-flarebyte.cue
+          version=$(jq -er '.version' internal/buildinfo/version.json)
+          tag_ref="refs/tags/v$version"
+          git fetch --no-tags origin "$tag_ref:$tag_ref"
+          test "$(git rev-parse "${tag_ref}^{commit}")" = "$(git rev-parse HEAD)"
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -33,12 +45,7 @@ jobs:
         run: gh extension install flarebyte/gh-flarebyte --pin v0.38.0
       - name: Test Go packages
         run: gh flarebyte test
-      - name: Build release assets
-        run: gh flarebyte build --output-dir release-assets
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: release-assets
-          path: release-assets/
-          if-no-files-found: error
-          retention-days: 7
-          compression-level: 0
+      - name: Publish with Flarebyte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh flarebyte release
