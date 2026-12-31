@@ -49,25 +49,9 @@ jobs:
         shell: bash
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          metadata=$(python3 - <<'PY'
-          from pathlib import Path
-          from build_release import cue_block, cue_string, release_version
-
-          root = Path.cwd()
-          config = (root / ".gh-flarebyte.cue").read_text(encoding="utf-8")
-          release = cue_block(config, "release")
-          build = cue_block(config, "build")
-          prefix = cue_string(release, "tagPrefix", required=False) or "v"
-          checksum = cue_string(build, "checksumFile", required=False) or "checksums.txt"
-          print(prefix + release_version(root, release), Path(checksum).name, sep="\n")
-          PY
-          )
-          tag=${metadata%$'\n'*}
-          checksum=${metadata##*$'\n'}
-          git check-ref-format "refs/tags/$tag"
+          metadata=$(python3 release_metadata.py)
           python3 build_release.py --output-dir release-assets
-          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
-          printf 'checksum=%s\n' "$checksum" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$metadata" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-assets
