@@ -14,7 +14,7 @@ run_check() {
     fi
 }
 
-for check in format lint cov cc complex meta e2e version; do
+for check in format lint build cov cc complex meta e2e version; do
     run_check gh flarebyte "$check"
 done
 run_check gh flarebyte repo audit

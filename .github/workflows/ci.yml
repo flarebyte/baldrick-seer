@@ -33,5 +33,7 @@ jobs:
         run: gh flarebyte lint
       - name: Run Go tests
         run: gh flarebyte test
+      - name: Build configured Go targets
+        run: gh flarebyte build
       - name: Run Python end-to-end tests
         run: gh flarebyte e2e
